@@ -88,8 +88,15 @@ const ensureDb = () => {
   return dbInitPromise;
 };
 
-app.use('/api', async (req, _res, next) => {
+app.use('/api', async (req, res, next) => {
   if (req.path !== '/health') {
+    if (!process.env.DATABASE_URL) {
+      return res.status(503).json({
+        success: false,
+        data: null,
+        message: 'Database not configured (DATABASE_URL is missing on the server).',
+      });
+    }
     await ensureDb();
   }
   next();
