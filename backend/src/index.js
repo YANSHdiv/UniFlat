@@ -76,6 +76,25 @@ const authLimiter = rateLimit({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
+// ─── Ensure DB schema is initialized once (supports both server & serverless) ─
+let dbInitPromise = null;
+const ensureDb = () => {
+  if (!dbInitPromise) {
+    dbInitPromise = initDb().catch((err) => {
+      dbInitPromise = null;
+      console.error('[DB] Schema initialization warning:', err.message);
+    });
+  }
+  return dbInitPromise;
+};
+
+app.use('/api', async (req, _res, next) => {
+  if (req.path !== '/health') {
+    await ensureDb();
+  }
+  next();
+});
+
 // ─── Health Check ────────────────────────────────────────────────────────────
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
@@ -156,11 +175,7 @@ app.use((err, _req, res, _next) => {
 
 // ─── Start Server ────────────────────────────────────────────────────────────
 const startServer = async () => {
-  try {
-    await initDb();
-  } catch (err) {
-    console.error('[DB] Startup schema initialization warning:', err.message);
-  }
+  await ensureDb();
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`🏠 UniFlat API running on http://0.0.0.0:${PORT}`);
@@ -168,7 +183,7 @@ const startServer = async () => {
   });
 };
 
-if (process.env.NODE_ENV !== 'test') {
+if (!process.env.VERCEL && process.env.NODE_ENV !== 'test') {
   startServer();
 }
 
