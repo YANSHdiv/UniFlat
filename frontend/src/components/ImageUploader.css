@@ -1,0 +1,116 @@
+.image-uploader__dropzone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--glass-bg);
+}
+
+.image-uploader__dropzone:hover,
+.image-uploader__dropzone--active {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+.image-uploader__dropzone--uploading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.image-uploader__input {
+  display: none;
+}
+
+.image-uploader__dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.image-uploader__icon {
+  font-size: 2.5rem;
+}
+
+.image-uploader__text {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.image-uploader__hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* Previews */
+.image-uploader__previews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+
+.image-uploader__preview {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--border);
+  transition: border-color var(--transition);
+}
+
+.image-uploader__preview:hover {
+  border-color: var(--accent);
+}
+
+.image-uploader__preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-uploader__remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(225, 112, 85, 0.9);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 0.6875rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  opacity: 0;
+}
+
+.image-uploader__preview:hover .image-uploader__remove {
+  opacity: 1;
+}
+
+.image-uploader__remove:hover {
+  background: var(--error);
+  transform: scale(1.1);
+}
+
+.image-uploader__primary-badge {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  padding: 2px 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.05em;
+}
