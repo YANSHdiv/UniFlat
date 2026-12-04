@@ -1,0 +1,33 @@
+.brokers-page__header {
+  margin-bottom: var(--space-xl);
+}
+
+.brokers-page__header h1 {
+  margin-bottom: var(--space-xs);
+}
+
+.brokers-page__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.brokers-page__search-icon {
+  font-size: 1.125rem;
+  flex-shrink: 0;
+}
+
+.brokers-page__search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.brokers-page__search-input::placeholder {
+  color: var(--text-muted);
+}

@@ -1,0 +1,46 @@
+.verify-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  gap: var(--space-lg);
+}
+
+.verify-card {
+  text-align: center;
+  padding: var(--space-3xl);
+  max-width: 480px;
+  width: 100%;
+}
+
+.verify-card--success {
+  border-color: var(--success-light);
+}
+
+.verify-card--error {
+  border-color: var(--error-light);
+}
+
+.verify-icon {
+  font-size: 4rem;
+  margin-bottom: var(--space-lg);
+  animation: float 3s ease-in-out infinite;
+}
+
+.verify-title {
+  margin-bottom: var(--space-md);
+}
+
+.verify-message {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  line-height: 1.6;
+}
+
+.verify-text {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  animation: pulse 1.5s infinite;
+}

@@ -1,0 +1,13 @@
+.listings-page__header {
+  margin-bottom: var(--space-xl);
+}
+
+.listings-page__header h1 {
+  margin-bottom: var(--space-xs);
+}
+
+.listings-page__load-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-2xl);
+}

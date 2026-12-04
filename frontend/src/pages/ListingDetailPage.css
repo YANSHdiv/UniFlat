@@ -1,0 +1,165 @@
+.listing-detail__back {
+  margin-bottom: var(--space-lg);
+}
+
+.listing-detail__layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+.listing-detail__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.listing-detail__badges {
+  display: flex;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.listing-detail__title {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  line-height: 1.3;
+}
+
+.listing-detail__save-btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: 1.375rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  flex-shrink: 0;
+}
+
+.listing-detail__save-btn:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--border-hover);
+  transform: scale(1.05);
+}
+
+.listing-detail__save-btn--active {
+  animation: heartbeat 0.6s ease;
+}
+
+.listing-detail__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.listing-detail__price {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-secondary);
+}
+
+.listing-detail__price-period {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.listing-detail__section {
+  margin-bottom: var(--space-xl);
+}
+
+.listing-detail__section h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-md);
+}
+
+.listing-detail__desc {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* Details Grid */
+.listing-detail__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.listing-detail__detail {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+}
+
+.listing-detail__detail-icon {
+  font-size: 1.5rem;
+}
+
+.listing-detail__detail-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.listing-detail__detail-value {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  margin-top: 2px;
+}
+
+/* Owner */
+.listing-detail__owner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.listing-detail__owner-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.listing-detail__owner-email {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.listing-detail__broker-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--accent-secondary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .listing-detail__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .listing-detail__grid {
+    grid-template-columns: 1fr;
+  }
+}
