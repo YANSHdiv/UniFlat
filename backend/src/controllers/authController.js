@@ -68,10 +68,15 @@ export const register = async (req, res, next) => {
       [email, password_hash, full_name, gender, university_id || null, verification_token],
     );
 
-    // 6. Send verification email (fire-and-forget — don't block registration)
-    sendVerificationEmail(email, verification_token).catch((err) =>
-      console.error('[EMAIL] Failed to send verification email:', err.message),
-    );
+    // 6. Send verification email if SMTP is configured
+    const smtpConfigured = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
+    if (smtpConfigured) {
+      sendVerificationEmail(email, verification_token).catch((err) =>
+        console.error('[EMAIL] Failed to send verification email:', err.message),
+      );
+    } else {
+      console.warn('[EMAIL] SMTP not configured; returning verification_token for in-app verification.');
+    }
 
     // 7. Respond
     const user = rows[0];
@@ -79,9 +84,14 @@ export const register = async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
-      data: { user, token },
-      message:
-        'Registration successful. Please check your email to verify your account.',
+      data: {
+        user,
+        token,
+        ...(smtpConfigured ? {} : { verification_token }),
+      },
+      message: smtpConfigured
+        ? 'Registration successful. Please check your email to verify your account.'
+        : 'Registration successful. Complete verification to activate your account.',
     });
   } catch (err) {
     next(err);

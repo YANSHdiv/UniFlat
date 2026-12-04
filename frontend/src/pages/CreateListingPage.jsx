@@ -71,14 +71,23 @@ export default function CreateListingPage() {
       // Upload staged images once the listing exists
       if (listingId && images.length > 0) {
         const pendingImages = images.filter((img) => img.pending && img.file);
-        for (let i = 0; i < pendingImages.length; i++) {
-          const formData = new FormData();
-          formData.append('image', pendingImages[i].file);
-          formData.append('listing_id', listingId);
-          formData.append('position', String(i));
-          await api.post('/images/upload', formData, {
-            headers: { 'Content-Type': 'multipart/form-data' },
-          });
+        try {
+          for (let i = 0; i < pendingImages.length; i++) {
+            const formData = new FormData();
+            formData.append('image', pendingImages[i].file);
+            formData.append('listing_id', listingId);
+            formData.append('position', String(i));
+            await api.post('/images/upload', formData, {
+              headers: { 'Content-Type': 'multipart/form-data' },
+            });
+          }
+        } catch (imgErr) {
+          showToast(
+            imgErr.message || 'Listing created, but photo upload failed (check Cloudinary config).',
+            'warning'
+          );
+          navigate('/');
+          return;
         }
       }
       showToast('Listing created successfully! 🎉', 'success');

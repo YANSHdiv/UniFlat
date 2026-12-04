@@ -27,7 +27,7 @@ export default function RegisterPage() {
     else if (!form.email.endsWith(EMAIL_DOMAIN))
       errs.email = `Must be a ${EMAIL_DOMAIN} email`;
     if (!form.password) errs.password = 'Password is required';
-    else if (form.password.length < 6) errs.password = 'At least 6 characters';
+    else if (form.password.length < 8) errs.password = 'At least 8 characters';
     if (form.password !== form.confirmPassword)
       errs.confirmPassword = 'Passwords do not match';
     if (!form.gender) errs.gender = 'Select your gender';
@@ -55,9 +55,15 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const { confirmPassword, ...data } = form;
-      await register(data);
-      showToast('Registration successful! Check your email to verify. 📧', 'success');
-      navigate('/login');
+      const res = await register(data);
+      const verifyToken = res?.data?.verification_token;
+      if (verifyToken) {
+        showToast('Account created! Verifying your university email...', 'success');
+        navigate(`/verify/${verifyToken}`);
+      } else {
+        showToast('Registration successful! Check your email to verify. 📧', 'success');
+        navigate('/login');
+      }
     } catch (err) {
       showToast(err.message || 'Registration failed', 'error');
     } finally {
@@ -152,7 +158,7 @@ export default function RegisterPage() {
                 id="reg-password"
                 type="password"
                 className={`form-input ${errors.password ? 'form-input--error' : ''}`}
-                placeholder="Min. 6 characters"
+                placeholder="Min. 8 characters"
                 value={form.password}
                 onChange={(e) => updateField('password', e.target.value)}
                 autoComplete="new-password"
